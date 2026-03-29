@@ -1,0 +1,33 @@
+{
+  "manifest_version": 1,
+  "name": "github",
+  "version": "2.0.0",
+  "description": "GitHub CLI — manage repos, PRs, issues, Actions, and more from the terminal. Agent-friendly with structured JSON output.",
+  "repository": "https://github.com/cli/cli",
+  "homepage": "https://cli.github.com",
+  "license": "MIT",
+  "status": "active",
+  "install": {
+    "brew": "brew install gh",
+    "binary": {
+      "url": "https://github.com/cli/cli/releases/latest",
+      "command": "gh"
+    }
+  },
+  "auth": {
+    "required": true,
+    "type": "token",
+    "env_vars": [
+      { "name": "GH_TOKEN", "description": "GitHub personal access token", "required": true }
+    ]
+  },
+  "skills": [
+    { "name": "create-pr", "description": "Create a pull request", "examples": ["gh pr create --title 'Fix bug' --body 'Description'"] },
+    { "name": "list-issues", "description": "List repository issues", "examples": ["gh issue list --repo owner/repo --limit 10"] },
+    { "name": "run-actions", "description": "Trigger or view GitHub Actions workflows", "examples": ["gh workflow run ci.yml", "gh run list"] },
+    { "name": "create-issue", "description": "Create a new issue", "examples": ["gh issue create --title 'Bug report' --body 'Steps to reproduce'"] },
+    { "name": "review-pr", "description": "Review a pull request", "examples": ["gh pr view 123 --comments", "gh pr review 123 --approve"] }
+  ],
+  "platforms": ["claude-code", "openclaw", "generic"],
+  "tags": ["git", "version-control", "ci-cd", "code-review", "issues"]
+}

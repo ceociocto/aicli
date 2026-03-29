@@ -1,0 +1,31 @@
+{
+  "manifest_version": 1,
+  "name": "supabase",
+  "version": "1.0.0",
+  "description": "Supabase CLI — manage databases, run migrations, generate types, and deploy edge functions. Agent-friendly with SQL access.",
+  "repository": "https://github.com/supabase/cli",
+  "homepage": "https://supabase.com/docs/guides/cli",
+  "license": "MIT",
+  "status": "active",
+  "install": {
+    "npm": "npm install -g supabase",
+    "brew": "brew install supabase/tap/supabase"
+  },
+  "auth": {
+    "required": true,
+    "type": "token",
+    "env_vars": [
+      { "name": "SUPABASE_ACCESS_TOKEN", "description": "Supabase access token from dashboard", "required": true },
+      { "name": "SUPABASE_DB_PASSWORD", "description": "Database password", "required": false }
+    ]
+  },
+  "skills": [
+    { "name": "run-sql", "description": "Execute SQL against the database", "examples": ["supabase db execute --sql 'SELECT * FROM users LIMIT 10'"] },
+    { "name": "create-migration", "description": "Create a new database migration", "examples": ["supabase migration new create_users_table"] },
+    { "name": "generate-types", "description": "Generate TypeScript types from database schema", "examples": ["supabase gen types typescript --linked"] },
+    { "name": "push-migration", "description": "Push local migrations to remote database", "examples": ["supabase db push"] },
+    { "name": "deploy-function", "description": "Deploy an edge function", "examples": ["supabase functions deploy hello-world"] }
+  ],
+  "platforms": ["claude-code", "generic"],
+  "tags": ["database", "postgres", "backend", "migration", "types", "serverless"]
+}

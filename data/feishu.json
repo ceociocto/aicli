@@ -1,0 +1,33 @@
+{
+  "manifest_version": 1,
+  "name": "feishu",
+  "version": "1.0.0",
+  "description": "Official CLI for Lark/Feishu Open Platform — built for humans and AI Agents",
+  "repository": "https://github.com/larksuite/cli",
+  "homepage": "https://github.com/larksuite/cli",
+  "license": "MIT",
+  "status": "active",
+  "install": {
+    "npm": "npm install -g @larksuite/cli",
+    "binary": {
+      "url": "https://github.com/larksuite/cli/releases/latest",
+      "command": "lark"
+    }
+  },
+  "auth": {
+    "required": true,
+    "type": "oauth",
+    "env_vars": [
+      { "name": "LARK_APP_ID", "description": "Feishu/Lark application ID", "required": true },
+      { "name": "LARK_APP_SECRET", "description": "Feishu/Lark application secret", "required": true }
+    ]
+  },
+  "skills": [
+    { "name": "send-message", "description": "Send a message to a user or group chat", "examples": ["lark api messenger send --receive-id user_id --msg-type text --content '{\"text\":\"hello\"}'"] },
+    { "name": "create-doc", "description": "Create a new Feishu document", "examples": ["lark api docx create --title 'Meeting Notes'"] },
+    { "name": "list-sheets", "description": "List sheets in a spreadsheet", "examples": ["lark api sheets spreadsheet --spreadsheet-token TOKEN"] },
+    { "name": "send-bot-message", "description": "Send message via bot webhook", "examples": ["lark api bot send --webhook URL --msg-type text --content '{\"text\":\"hello\"}'"] }
+  ],
+  "platforms": ["claude-code", "openclaw", "generic"],
+  "tags": ["messaging", "collaboration", "documents", "enterprise", "chinese", "bytedance"]
+}

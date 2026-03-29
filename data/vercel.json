@@ -1,0 +1,31 @@
+{
+  "manifest_version": 1,
+  "name": "vercel",
+  "version": "1.0.0",
+  "description": "Vercel CLI — deploy serverless functions, static sites, and full-stack apps. Agent-friendly with JSON output.",
+  "repository": "https://github.com/vercel/vercel",
+  "homepage": "https://vercel.com/docs/cli",
+  "license": "Apache-2.0",
+  "status": "active",
+  "install": {
+    "npm": "npm install -g vercel",
+    "brew": "brew install vercel-cli"
+  },
+  "auth": {
+    "required": true,
+    "type": "token",
+    "env_vars": [
+      { "name": "VERCEL_TOKEN", "description": "Vercel API token", "required": true },
+      { "name": "VERCEL_ORG_ID", "description": "Vercel organization ID", "required": false },
+      { "name": "VERCEL_PROJECT_ID", "description": "Vercel project ID", "required": false }
+    ]
+  },
+  "skills": [
+    { "name": "deploy", "description": "Deploy the current project to Vercel", "examples": ["vercel --prod"] },
+    { "name": "list-deployments", "description": "List project deployments", "examples": ["vercel ls"] },
+    { "name": "get-logs", "description": "Get deployment logs", "examples": ["vercel logs DEPLOYMENT_URL"] },
+    { "name": "set-env", "description": "Set environment variable", "examples": ["vercel env add API_KEY production"] }
+  ],
+  "platforms": ["claude-code", "generic"],
+  "tags": ["deployment", "hosting", "serverless", "nextjs", "frontend"]
+}

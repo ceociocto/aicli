@@ -1,0 +1,28 @@
+{
+  "manifest_version": 1,
+  "name": "firecrawl",
+  "version": "1.0.0",
+  "description": "CLI for scraping, crawling, and searching the web — installs agent skills for web data extraction",
+  "repository": "https://github.com/firecrawl/cli",
+  "homepage": "https://firecrawl.dev",
+  "license": "MIT",
+  "status": "active",
+  "install": {
+    "npm": "npm install -g @firecrawl/cli"
+  },
+  "auth": {
+    "required": true,
+    "type": "api-key",
+    "env_vars": [
+      { "name": "FIRECRAWL_API_KEY", "description": "Firecrawl API key from dashboard", "required": true }
+    ]
+  },
+  "skills": [
+    { "name": "scrape-url", "description": "Scrape a single URL and extract content", "examples": ["firecrawl scrape https://example.com"] },
+    { "name": "crawl-site", "description": "Crawl an entire website", "examples": ["firecrawl crawl https://example.com --limit 100"] },
+    { "name": "search-web", "description": "Search the web and return results", "examples": ["firecrawl search 'latest AI news'"] },
+    { "name": "extract-data", "description": "Extract structured data from a URL", "examples": ["firecrawl extract https://example.com --schema '{\"title\":\"string\",\"price\":\"number\"}'"] }
+  ],
+  "platforms": ["claude-code", "openclaw", "generic"],
+  "tags": ["scraping", "crawling", "search", "web", "data-extraction"]
+}

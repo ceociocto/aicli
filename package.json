@@ -1,0 +1,32 @@
+{
+  "name": "agentcli",
+  "version": "0.1.0",
+  "description": "Open registry for discovering and installing AI agent CLIs",
+  "type": "module",
+  "bin": {
+    "agentcli": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["cli", "agent", "ai", "registry", "mcp", "discovery"],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^13.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
